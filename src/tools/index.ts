@@ -36,14 +36,13 @@ export function setCallTool(server: Server, client: NotionAPI, exporter: NotionE
         if (!query) throw new Error('Query is required')
         const response = await client.search({
           query,
-          ancestorId: process.env.ROOT_PAGE as string,
           filters: {
             isDeletedOnly: false,
             excludeTemplates: true,
             navigableBlockContentOnly: true,
             requireEditPermissions: false,
           },
-        })
+        } as any)
         const { results, recordMap } = response
         const filteredResults = results.filter(result => {
           const block = recordMap.block[result.id]?.value

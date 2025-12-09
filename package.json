@@ -1,11 +1,10 @@
 {
-  "name": "mcp",
+  "name": "@iflow-mcp/mcp-notion",
   "version": "0.1.0",
   "description": "Texonom's Model Context Protocol server interface for AI retrieval",
-  "private": true,
   "type": "module",
   "bin": {
-    "mcp": "./build/gateway.js"
+    "mcp-notion": "./mcp-server-stdio.js"
   },
   "files": [
     "build"
